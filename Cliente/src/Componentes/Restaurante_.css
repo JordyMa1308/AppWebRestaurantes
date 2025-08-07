@@ -1,0 +1,260 @@
+@import '../theme.css';
+
+/* --- Reset y base --- */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg); /* Cambiado a fondo oscuro */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+
+/* --- Restaurante Card --- */
+.Restaurante {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 32px;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  animation: fadeInUp 0.7s;
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+  position: relative;
+}
+
+.Restaurante:hover {
+  box-shadow: 0 12px 36px rgba(45,206,137,0.13);
+  transform: translateY(-2px) scale(1.01);
+}
+
+.Restaurante img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 0;
+  background: #23262f;
+  flex-shrink: 0;
+}
+
+.Restaurante-content {
+  flex: 1;
+  padding: 28px 28px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.Restaurante h1 {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.Restaurante h3, .Restaurante h4 {
+  color: var(--color-muted);
+  font-weight: 400;
+  margin: 0 0 6px 0;
+}
+
+.Restaurante .tipos {
+  margin: 10px 0 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.Restaurante .tipo-badge {
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: 12px;
+  padding: 3px 14px;
+  font-size: 0.98em;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.Restaurante .actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.Restaurante .actions button {
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.3rem;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+  transition: background var(--transition), transform var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Restaurante .actions button:hover {
+  background: var(--color-accent);
+  transform: scale(1.12);
+}
+
+.Restaurante .botones-acciones {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  gap: 8px;
+}
+
+.Restaurante .botones-acciones button {
+  background: var(--color-danger);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  border: none;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.Restaurante .botones-acciones button:last-child {
+  background: var(--color-primary-dark);
+}
+
+.Restaurante .botones-acciones button:hover {
+  background: #d32f2f;
+  transform: scale(1.07);
+}
+
+@media (max-width: 700px) {
+  .Restaurante {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .Restaurante img {
+    width: 100%;
+    height: 180px;
+    border-radius: 0;
+  }
+  .Restaurante-content {
+    padding: 18px 12px 18px 12px;
+  }
+  .Restaurante .botones-acciones {
+    position: static;
+    margin-top: 10px;
+    justify-content: flex-end;
+  }
+}
+
+/* --- Formulario Crear/Actualizar --- */
+.CrearRestaurante,
+.ActualizarRestaurante {
+  background-color: #f7f1c9;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 3px 3px 10px #613511;
+  width: 100%;
+  max-width: 500px;
+  box-sizing: border-box;
+  margin: 30px auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+}
+
+.CrearRestaurante input[type="text"],
+.CrearRestaurante input[type="number"],
+.CrearRestaurante select,
+.CrearRestaurante button,
+.ActualizarRestaurante input[type="text"],
+.ActualizarRestaurante input[type="number"],
+.ActualizarRestaurante select,
+.ActualizarRestaurante button {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+/* --- Botones --- */
+button {
+  height: 40px;
+  background-color: #976212;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+}
+
+button:hover {
+  background-color: #6e4709;
+}
+
+.botones-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+@media (max-width: 500px) {
+  .App {
+    padding: 10px 2vw;
+  }
+  .CrearRestaurante,
+  .ActualizarRestaurante {
+    padding: 10px 2vw;
+    gap: 12px;
+  }
+  .Restaurante {
+    padding: 8px 2vw;
+  }
+}
+
+/* --- Encabezados y mensajes --- */
+h1, h2, h3, h4 {
+  margin: 0 0 8px 0;
+  word-break: break-word;
+}
+
+h2 {
+  color: #b80000;
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+label {
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+img {
+  display: block;
+}
+
+/* --- Imagen de previsualización en formularios --- */
+.CrearRestaurante img,
+.ActualizarRestaurante img {
+  max-width: 200px;
+  max-height: 150px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin: 0 auto;
+  display: block;
+}
